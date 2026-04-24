@@ -48,16 +48,16 @@
                 <td><%= event.availableSlots %></td>
                 <td>
                   <div class="table-actions">
-                    <a class="button-secondary button-small" href="/admin/events/<%= event._id %>/edit">
-                      Edit
-                    </a>
+                      <a class="button-secondary button-small" href="/admin/events/<%= event._id %>/edit" data-testid="admin-edit-button">
+                        Edit
+                      </a>
 
-                    <form
-                      action="/admin/events/<%= event._id %>?_method=DELETE"
-                      method="POST"
-                    >
-                      <button class="button-danger button-small" type="submit">Delete</button>
-                    </form>
+                      <form
+                        action="/admin/events/<%= event._id %>?_method=DELETE"
+                        method="POST"
+                      >
+                        <button class="button-danger button-small" type="submit" data-testid="admin-delete-button">Delete</button>
+                      </form>
                   </div>
                 </td>
               </tr>

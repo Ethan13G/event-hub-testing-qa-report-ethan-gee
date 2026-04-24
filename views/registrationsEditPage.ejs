@@ -69,7 +69,8 @@
                 max="<%= maxSeatCount %>"
                 required
                 value="<%= formData.ticketCount %>"
-              />
+                  data-testid="seat-count-input"
+                />
               <p class="input-help">
                 You can keep between <strong>1</strong> and
                 <strong><%= maxSeatCount %></strong> seat(s) on this registration.
@@ -78,8 +79,8 @@
           </div>
 
           <div class="form-actions">
-            <button class="button-primary" type="submit">Save Seat Changes</button>
-            <a class="button-secondary" href="/events/registrations">Back To My Events</a>
+            <button class="button-primary" type="submit" data-testid="event-register-button">Save Seat Changes</button>
+            <a class="button-secondary" href="/events/registrations" data-testid="cancel-link">Back To My Events</a>
           </div>
         </form>
       </div>

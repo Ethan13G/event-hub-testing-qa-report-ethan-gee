@@ -11,34 +11,53 @@
         page for the full details and registration link.
       </p>
     </div>
+
     <%- include("partials/message", { message, errorMessage: "" }) %>
   </div>
 </section>
 
 <section class="editorial-section">
   <div class="shell-section">
+
     <% if (events.length === 0) { %>
+
       <div class="empty-state">
         <h2 class="empty-title">There are no public events yet.</h2>
         <p class="empty-copy">
           Add your first listing from the admin dashboard to start building the
           Event Hub calendar.
         </p>
+
         <div class="inline-actions">
-          <a class="button-primary" href="/admin/login">Open Admin Login</a>
+          <a class="button-primary" href="/admin/login">
+            Open Admin Login
+          </a>
         </div>
       </div>
+
     <% } else { %>
+
       <div class="event-list">
+
         <% events.forEach((event) => { %>
-          <article class="event-list-item">
-            <a class="event-card-link" href="/events/<%= event._id %>">
+
+          <!-- FIX: ensure stable clickable container -->
+          <article class="event-list-item" data-testid="event-card">
+
+            <!-- SINGLE CLEAN LINK (IMPORTANT FOR PLAYWRIGHT) -->
+            <a
+              class="event-card-link"
+              href="/events/<%= event._id %>"
+              data-testid="event-link"
+            >
+
               <div
                 class="event-card-media"
                 style="background-image: url('<%= event.image || defaultEventImage %>');"
               ></div>
 
               <div class="event-card-content">
+
                 <div class="eyebrow-row">
                   <span class="meta-pill"><%= event.category %></span>
                   <span class="meta-pill"><%= formatDate(event.date) %></span>
@@ -50,15 +69,27 @@
                 </div>
 
                 <div class="meta-row">
-                  <span><strong>Location:</strong> <%= event.location %></span>
-                  <span><strong>Available slots:</strong> <%= event.availableSlots %></span>
+                  <span>
+                    <strong>Location:</strong> <%= event.location %>
+                  </span>
+
+                  <span>
+                    <strong>Available slots:</strong> <%= event.availableSlots %>
+                  </span>
                 </div>
+
               </div>
+
             </a>
+
           </article>
+
         <% }) %>
+
       </div>
+
     <% } %>
+
   </div>
 </section>
 
